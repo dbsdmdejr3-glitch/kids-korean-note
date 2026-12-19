@@ -1487,7 +1487,7 @@ function getDoneReadings() {
 }
 
 function updateStampBadge() {
-  const total = getSavedEssays().length + getDoneReadings().length + getDoneMathSetCount();
+  const total = getSavedEssays().length + getDoneReadings().length + getDoneMathCount();
   document.getElementById("stampCount").textContent = total + "개";
 }
 
@@ -2139,9 +2139,9 @@ function getDoneMath() {
   catch { return []; }
 }
 
-function getDoneMathSetCount() {
+function getDoneMathCount() {
   const done = getDoneMath();
-  return MATH_SETS.filter(s => s.questions.every(q => done.includes(q.id))).length;
+  return MATH_SETS.reduce((n, s) => n + s.questions.filter(q => done.includes(q.id)).length, 0);
 }
 
 function normalizeMathAnswer(v) {
