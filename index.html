@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>9살 국어 독해·글쓰기 노트</title>
+<title>9살 국어·사고력 수학 노트</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#d95f39">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="9살 국어노트">
+<meta name="apple-mobile-web-app-title" content="9살 국어수학노트">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root {
@@ -121,9 +121,12 @@
   /* Tabs */
   .tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     margin-bottom: 16px;
+  }
+  @media (min-width: 720px) {
+    .tabs { grid-template-columns: repeat(6, 1fr); }
   }
   .tab-btn {
     border: 1.5px solid var(--line);
@@ -618,8 +621,8 @@
 
   /* A4 PRINT WORKSHEET UI & PRINT STYLES */
   .print-controls {
-    background: var(--card);
-    border: 1.5px solid var(--border);
+    background: var(--paper);
+    border: 1.5px solid var(--line);
     border-radius: 16px;
     padding: 16px;
     margin-bottom: 14px;
@@ -643,7 +646,7 @@
   .print-select {
     width: 100%;
     padding: 10px 12px;
-    border: 1.5px solid var(--border);
+    border: 1.5px solid var(--line);
     border-radius: 11px;
     background: var(--bg);
     color: var(--ink);
@@ -658,7 +661,7 @@
   .print-seg-btn {
     padding: 9px 10px;
     border-radius: 10px;
-    border: 1.5px solid var(--border);
+    border: 1.5px solid var(--line);
     background: var(--bg);
     color: var(--ink);
     font-family: inherit;
@@ -809,6 +812,134 @@
   }
   .print-area { display: none; }
 
+  /* ===== 사고력 수학 탭 ===== */
+  .math-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .math-card-head .quiz-q { margin: 0; flex: 1; min-width: 0; white-space: pre-line; }
+  .math-done-badge {
+    flex: 0 0 auto;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .math-fig {
+    margin: 6px 0 12px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .math-fig svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .math-fig figcaption {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+  .math-short-row { display: flex; gap: 8px; align-items: stretch; }
+  .math-short-row input {
+    flex: 1;
+    min-width: 0;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  .math-short-row input.correct { border-color: var(--ok); background: var(--ok-soft); font-weight: 700; }
+  .math-short-row input.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .math-feedback {
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    display: none;
+  }
+  .math-feedback.show { display: block; }
+  .math-feedback.correct { background: var(--ok-soft); color: var(--ok); }
+  .math-feedback.wrong { background: var(--bad-soft); color: var(--bad); }
+  .math-hint-box, .math-explain-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .math-hint-box { background: var(--gold-soft); border: 1.5px dashed var(--gold); }
+  .math-hint-box.show { display: block; }
+  .math-explain-box { background: var(--surface); border-left: 4px solid var(--teal); }
+  .math-explain-box.show { display: block; }
+  .math-explain-box strong { color: var(--teal); }
+  .math-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .math-tool-btn {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 13px;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .math-tool-btn:active { transform: scale(0.97); }
+  .math-tool-btn.hint-on { border-color: var(--gold); background: var(--gold-soft); }
+  .math-memo-wrap { margin-top: 10px; }
+  .math-memo-wrap label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .math-memo-wrap textarea { min-height: 54px; font-size: 0.92rem; }
+  .math-set-banner {
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 0 0 14px;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 1.02rem;
+    text-align: center;
+    display: none;
+  }
+  .math-set-banner.show { display: block; }
+  .a4-math-q { margin-bottom: 12px; }
+  .a4-fig { text-align: center; margin: 6px 0 8px; }
+  .a4-fig svg { max-width: 100%; height: auto; }
+  .a4-fig figcaption { font-size: 11px; color: #444; margin-top: 3px; }
+  .a4-ansline { font-size: 13px; margin: 6px 0 4px; letter-spacing: 0.5px; }
+  .a4-solve-box {
+    border: 1.2px solid #777;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-top: 6px;
+    height: 56mm;
+    background: #fff;
+  }
+  .a4-solve-box.compact { height: 36mm; }
+  .a4-solve-lbl { font-size: 11px; color: #666; }
+  .a4-tip { font-size: 12px; color: #444; margin: 0 0 8px; }
+
   @page {
     size: A4 portrait;
     margin: 12mm;
@@ -844,10 +975,10 @@
 <div class="app">
   <header class="hero">
     <div>
-      <h1 class="hero-title">✏️ 9살 국어 독해·글쓰기 노트</h1>
-      <p class="hero-sub">글 읽고 이해하기 → 3칸 논술 글쓰기까지 한 번에!</p>
+      <h1 class="hero-title">✏️ 9살 국어·사고력 수학 노트</h1>
+      <p class="hero-sub">글 읽고 쓰기 + 머리로 생각하는 사고력 수학까지 한 번에!</p>
     </div>
-    <div class="stamp-badge" title="독해 + 글쓰기 완성 도장 수">
+    <div class="stamp-badge" title="독해 + 글쓰기 + 사고력 수학 완성 도장 수">
       <div class="num" id="stampCount">0개</div>
       <div class="lbl">참 잘했어요</div>
     </div>
@@ -857,9 +988,11 @@
     <span style="font-size:0.86rem;font-weight:600;">📲 홈 화면에 앱으로 설치해서 바로 열 수 있어요!</span>
     <button id="installAppBtn" type="button" class="btn btn-primary" style="flex:0 0 auto;padding:7px 12px;font-size:0.84rem;">앱 설치</button>
   </div>
+
   <nav class="tabs" aria-label="메뉴">
     <button class="tab-btn active" data-tab="read">📖 오늘 독해</button>
     <button class="tab-btn" data-tab="write">📝 논술 글쓰기</button>
+    <button class="tab-btn" data-tab="math">🧮 사고력 수학</button>
     <button class="tab-btn" data-tab="print">🖨️ A4 출력</button>
     <button class="tab-btn" data-tab="vocab">💡 표현 보물함</button>
     <button class="tab-btn" data-tab="saved">📚 내 공책 (<span id="savedCount">0</span>)</button>
@@ -993,7 +1126,29 @@
     </div>
   </section>
 
-  <!-- TAB 3: VOCAB -->
+  <!-- TAB 3: MATH (사고력 수학) -->
+  <section class="panel" id="panel-math">
+    <div class="section-label">
+      <span>1. 오늘의 사고력 수학 세트 고르기</span>
+    </div>
+    <div class="topic-strip" id="mathStrip"></div>
+
+    <div class="mission-card">
+      <span class="mission-tag" id="mathSetTag">수·도형 패턴</span>
+      <h2 class="mission-q" id="mathSetTitle"></h2>
+      <p class="mission-tip" id="mathSetTip"></p>
+    </div>
+
+    <div class="math-set-banner" id="mathSetBanner">🏅 이 세트를 모두 맞혔어요! 참 잘했어요 도장 획득!</div>
+
+    <div id="mathQuestions"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="goPrintFromMathBtn" type="button">🖨️ 이 수학 세트 A4로 풀어보기</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: VOCAB -->
   <section class="panel" id="panel-vocab">
     <p class="mission-tip" style="margin-bottom:12px;">글에 넣고 싶은 말을 누르면 지금 쓰는 글쓰기 칸(또는 '가운데' 칸)에 바로 들어가요!</p>
     <div class="vocab-grid">
@@ -1050,15 +1205,18 @@
           <button type="button" class="print-seg-btn" data-mode="read">📖 독해 학습지만 (1장)</button>
           <button type="button" class="print-seg-btn" data-mode="write">✏️ 논술 원고지만 (1장)</button>
           <button type="button" class="print-seg-btn" data-mode="all5">📚 전체 5편 묶음 (10장)</button>
+          <button type="button" class="print-seg-btn" data-mode="math">🧮 사고력 수학 (1~2장)</button>
+          <button type="button" class="print-seg-btn" data-mode="combo">📦 국어+수학 종합 세트</button>
+          <button type="button" class="print-seg-btn" data-mode="allmath">📚 사고력 수학 전체 묶음 (10장)</button>
         </div>
       </div>
 
       <div class="print-field" id="printItemField">
-        <label class="fld-lbl" for="printItemSelect">2. 지문 / 글쓰기 주제 고르기</label>
+        <label class="fld-lbl" for="printItemSelect">2. 지문 / 글쓰기 주제 / 수학 세트 고르기</label>
         <select id="printItemSelect" class="print-select"></select>
       </div>
 
-      <div class="print-field">
+      <div class="print-field" id="printGridField">
         <label class="fld-lbl">3. 글쓰기 칸 모양</label>
         <div class="print-seg" id="printGridSeg">
           <button type="button" class="print-seg-btn active" data-grid="wongoji">🟦 200자 원고지 칸</button>
@@ -1067,7 +1225,7 @@
       </div>
 
       <label class="check-item" style="margin-bottom:10px;">
-        <input type="checkbox" id="printAnswerChk"> 맨 마지막 장에 부모님용 정답·해설 붙이기
+        <input type="checkbox" id="printAnswerChk"> 맨 마지막 장에 부모님용 정답·해설 붙이기 (국어·수학 포함)
       </label>
 
       <div class="btn-row" style="margin-top:8px;">
@@ -1302,6 +1460,9 @@ const KEY_S2 = "writing_draft_step2";
 const KEY_S3 = "writing_draft_step3";
 const KEY_CHKS = "writing_draft_checks";
 const KEY_SAVED = "writing_saved_essays";
+const KEY_MATH_SET = "math_current_set_id";
+const KEY_MATH_DONE = "math_done_ids";
+const KEY_MATH_MEMO_PREFIX = "math_memo_";
 
 let activeFieldId = "step2";
 let readingAnswers = {};
@@ -1326,7 +1487,7 @@ function getDoneReadings() {
 }
 
 function updateStampBadge() {
-  const total = getSavedEssays().length + getDoneReadings().length;
+  const total = getSavedEssays().length + getDoneReadings().length + getDoneMathSetCount();
   document.getElementById("stampCount").textContent = total + "개";
 }
 
@@ -1587,6 +1748,8 @@ function loadAll() {
   renderMission();
   updatePreviewAndStats();
   renderSavedList();
+  renderMathStrip();
+  renderMathSet();
 }
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1681,9 +1844,505 @@ document.getElementById("clearDraftBtn").onclick = () => {
   showToast("새 종이를 펼쳤어요!");
 };
 
-loadAll();
+/* ===== 사고력 수학 (초등 2학년 눈높이) ===== */
+let mathState = {};      // qid -> { picked, status: "wrong" }
+let mathHintOpen = {};   // qid -> true/false
 
-// === A4 PRINT WORKSHEET GENERATOR ===
+function starPoints(cx, cy, r) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const rad = (i % 2 === 0) ? r : r * 0.45;
+    const ang = -Math.PI / 2 + i * Math.PI / 5;
+    pts.push((cx + rad * Math.cos(ang)).toFixed(1) + "," + (cy + rad * Math.sin(ang)).toFixed(1));
+  }
+  return pts.join(" ");
+}
+
+function patternShapeSvg(kind, cx, cy, r, fill) {
+  if (kind === "star") return `<polygon points="${starPoints(cx, cy, r + 2)}" fill="${fill}" stroke="#333" stroke-width="2" stroke-linejoin="round"/>`;
+  if (kind === "circle") return `<circle cx="${cx}" cy="${cy}" r="${r - 1}" fill="${fill}" stroke="#333" stroke-width="2"/>`;
+  if (kind === "triangle") return `<polygon points="${cx},${cy - r} ${cx + r},${cy + r * 0.85} ${cx - r},${cy + r * 0.85}" fill="${fill}" stroke="#333" stroke-width="2" stroke-linejoin="round"/>`;
+  return "";
+}
+
+function patternRowSvg() {
+  const seq = ["star", "circle", "circle", "triangle", "star", "circle", "circle", "triangle", "star", "circle"];
+  const colors = { star: "#f2b53c", circle: "#7fc8bd", triangle: "#f19b7e" };
+  let inner = "";
+  seq.forEach((k, i) => { inner += patternShapeSvg(k, 32 + i * 44, 36, 15, colors[k]); });
+  [10, 11].forEach(i => {
+    const x = 32 + i * 44;
+    inner += `<rect x="${x - 18}" y="16" width="36" height="40" rx="8" fill="#ffffff" stroke="#777" stroke-width="2" stroke-dasharray="5 4"/><text x="${x}" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#555">?</text>`;
+  });
+  return `<svg viewBox="0 0 520 72" width="520" height="72" role="img" aria-label="도형 패턴">${inner}</svg><figcaption>별(★), 동그라미(●), 세모(▲)가 일정한 순서로 반복되고 있어요. 빈칸에 들어갈 두 모양은?</figcaption>`;
+}
+
+function isoStackSvg(columns) {
+  const u = 24, hT = 12, cH = 24, OX = 150, OY = 70;
+  const cubes = [];
+  columns.forEach(col => {
+    for (let z = 0; z < col.h; z++) cubes.push({ x: col.x, y: col.y, z });
+  });
+  cubes.sort((a, b) => (a.x + a.y) - (b.x + b.y) || a.z - b.z);
+  let inner = "";
+  cubes.forEach(c => {
+    const cx = OX + (c.x - c.y) * u;
+    const cy = OY + (c.x + c.y) * hT - c.z * cH;
+    inner += `<g transform="translate(${cx},${cy})">`
+      + `<polygon points="${-u},0 0,${hT} 0,${hT + cH} ${-u},${cH}" fill="#f3d9b8" stroke="#5b4636" stroke-width="2" stroke-linejoin="round"/>`
+      + `<polygon points="0,${hT} ${u},0 ${u},${cH} 0,${hT + cH}" fill="#e3bd92" stroke="#5b4636" stroke-width="2" stroke-linejoin="round"/>`
+      + `<polygon points="0,${-hT} ${u},0 0,${hT} ${-u},0" fill="#fbeacf" stroke="#5b4636" stroke-width="2" stroke-linejoin="round"/>`
+      + `</g>`;
+  });
+  return `<svg viewBox="88 22 124 110" width="210" height="186" role="img" aria-label="쌓기나무 그림">${inner}</svg><figcaption>같은 크기의 쌓기나무를 아래처럼 쌓았어요.</figcaption>`;
+}
+
+function topViewHeightSvg(vals) {
+  const cell = 70, pad = 14;
+  let inner = "";
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) {
+    const x = pad + c * cell, y = pad + r * cell;
+    inner += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#fff8e8" stroke="#5b4636" stroke-width="2.5"/><text x="${x + cell / 2}" y="${y + cell / 2 + 11}" text-anchor="middle" font-size="32" font-weight="700" fill="#333">${vals[r][c]}</text>`;
+  }
+  const size = pad * 2 + cell * 2;
+  return `<svg viewBox="0 0 ${size} ${size}" width="180" height="180" role="img" aria-label="위에서 본 모양과 높이">${inner}</svg><figcaption>위에서 본 모양이에요. 칸 안의 숫자는 그 자리에 세로로 쌓은 높이예요.</figcaption>`;
+}
+
+function squareGridSvg() {
+  return `<svg viewBox="0 0 160 160" width="150" height="150" role="img" aria-label="네모로 나뉜 정사각형"><rect x="20" y="20" width="120" height="120" fill="#fff8e8" stroke="#333" stroke-width="3"/><line x1="80" y1="20" x2="80" y2="140" stroke="#333" stroke-width="3"/><line x1="20" y1="80" x2="140" y2="80" stroke="#333" stroke-width="3"/></svg><figcaption>큰 정사각형을 반듯하게 반으로 나누었어요. 크고 작은 네모를 모두 세어 보세요.</figcaption>`;
+}
+
+function foldSquareSvg() {
+  return `<svg viewBox="0 0 160 160" width="140" height="140" role="img" aria-label="대각선으로 접을 정사각형 종이"><rect x="25" y="25" width="110" height="110" fill="#fff8e8" stroke="#333" stroke-width="3"/><line x1="25" y1="25" x2="135" y2="135" stroke="#d95f39" stroke-width="3.5" stroke-dasharray="8 6"/></svg><figcaption>빨간 점선을 따라 정사각형 종이를 반으로 접어요.</figcaption>`;
+}
+
+function balanceScaleSvg() {
+  const pan = (px, label) => `
+    <line x1="${px}" y1="48" x2="${px - 34}" y2="96" stroke="#555" stroke-width="2"/>
+    <line x1="${px}" y1="48" x2="${px + 34}" y2="96" stroke="#555" stroke-width="2"/>
+    <path d="M ${px - 38} 96 Q ${px} 118 ${px + 38} 96 Z" fill="#f5efe2" stroke="#555" stroke-width="2"/>
+    <text x="${px}" y="90" text-anchor="middle" font-size="19" font-weight="700" fill="#333">${label}</text>`;
+  const scale = (ox, mark) => `
+    <rect x="${ox + 90}" y="150" width="80" height="8" rx="3" fill="#666"/>
+    <rect x="${ox + 127}" y="46" width="6" height="106" fill="#666"/>
+    <rect x="${ox + 10}" y="40" width="240" height="7" rx="3.5" fill="#444"/>
+    <circle cx="${ox + 130}" cy="43.5" r="7" fill="#444"/>
+    <text x="${ox + 130}" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#333">${mark}</text>`;
+  const s1Left = ox => pan(ox + 25, "🍎 1개");
+  const s1Right = ox => pan(ox + 235, "🍊 2개");
+  const s2Right = ox => pan(ox + 235, "🍇 6개");
+  const ox1 = 22, ox2 = 322;
+  return `<svg viewBox="0 0 620 186" width="560" height="168" role="img" aria-label="수평인 두 저울">${scale(ox1, "①")}${s1Left(ox1)}${s1Right(ox1)}${scale(ox2, "②")}${s1Left(ox2)}${s2Right(ox2)}</svg><figcaption>두 저울이 모두 수평이에요. 🍎 1개는 🍊 2개와 무게가 같고, 🍎 1개는 🍇 6개와 무게가 같아요.</figcaption>`;
+}
+
+function clockSvg(h, m) {
+  const cx = 100, cy = 100, r = 88;
+  let ticks = "", nums = "";
+  for (let i = 1; i <= 12; i++) {
+    const ang = (i * 30 - 90) * Math.PI / 180;
+    const x1 = cx + Math.cos(ang) * (r - 8), y1 = cy + Math.sin(ang) * (r - 8);
+    const x2 = cx + Math.cos(ang) * r, y2 = cy + Math.sin(ang) * r;
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#333" stroke-width="3"/>`;
+    const nx = cx + Math.cos(ang) * (r - 25), ny = cy + Math.sin(ang) * (r - 25);
+    nums += `<text x="${nx.toFixed(1)}" y="${(ny + 6).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="700" fill="#333">${i}</text>`;
+  }
+  const hAng = ((h % 12) + m / 60) * 30 * Math.PI / 180 - Math.PI / 2;
+  const mAng = m * 6 * Math.PI / 180 - Math.PI / 2;
+  const hx = cx + Math.cos(hAng) * 44, hy = cy + Math.sin(hAng) * 44;
+  const mx = cx + Math.cos(mAng) * 64, my = cy + Math.sin(mAng) * 64;
+  return `<svg viewBox="0 0 200 200" width="170" height="170" role="img" aria-label="${h}시 ${m}분을 가리키는 시계"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#333" stroke-width="4"/>${ticks}${nums}<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#333" stroke-width="6" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#d95f39" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#333"/></svg><figcaption>지금 시계는 3시 30분을 가리켜요. 짧은 바늘이 시, 긴 바늘이 분이에요.</figcaption>`;
+}
+
+const MATH_SETS = [
+  {
+    id: "m_pattern",
+    short: "🔢 규칙 찾기",
+    tag: "수·도형 패턴",
+    title: "규칙을 찾아 다음 것을 맞혀요!",
+    tip: "수나 도형이 어떤 규칙으로 변하는지 천천히 살펴보세요. 규칙을 찾으면 다음 것도 알 수 있어요!",
+    questions: [
+      {
+        id: "mp1", type: "choice",
+        q: "수의 규칙을 찾아 □ 안에 들어갈 수를 고르세요.\n2, 5, 8, 11, □",
+        options: ["13", "14", "15"], answer: 1,
+        hint: "앞의 수에서 다음 수로 갈 때 얼마씩 커지는지 살펴보세요. 2 → 5는 3만큼 커졌어요.",
+        explain: "2 → 5 → 8 → 11은 3씩 커지는 규칙이에요. 11에 3을 더하면 14가 돼요."
+      },
+      {
+        id: "mp2", type: "choice",
+        q: "도형이 일정한 순서로 반복되고 있어요. 빈칸에 들어갈 두 모양을 차례대로 고르세요.",
+        fig: patternRowSvg(),
+        options: ["●, ▲", "▲, ★", "●, ●"], answer: 0,
+        hint: "★ 다음에는 ●이 두 번, 그다음 ▲가 한 번 나오는 묶음이 계속 반복돼요.",
+        explain: "★ ● ● ▲가 한 묶음으로 반복돼요. ★ ● 다음에는 ●, ▲가 차례로 와요."
+      },
+      {
+        id: "mp3", type: "short",
+        q: "수의 규칙을 찾아 □ 안에 들어갈 수를 적으세요.\n1, 2, 4, 7, 11, □",
+        answer: ["16"], placeholder: "숫자로 적어 보세요 (예: 16)",
+        hint: "더해지는 수가 1, 2, 3, 4, ···처럼 하나씩 커지고 있어요.",
+        explain: "1→2는 +1, 2→4는 +2, 4→7은 +3, 7→11은 +4예요. 다음은 +5이므로 11 + 5 = 16이에요."
+      },
+      {
+        id: "mp4", type: "choice",
+        q: "수의 규칙을 찾아 □ 안에 들어갈 수를 고르세요.\n20, 18, 15, 11, □",
+        options: ["6", "7", "8"], answer: 0,
+        hint: "수가 점점 작아져요. 20→18은 2만큼, 18→15는 3만큼 작아졌어요.",
+        explain: "2, 3, 4씩 작아지는 규칙이에요. 11에서 5를 빼면 6이에요."
+      }
+    ]
+  },
+  {
+    id: "m_logic",
+    short: "🧩 논리 추론",
+    tag: "순서·자리 맞추기",
+    title: "단서를 잘 읽고 생각해 봐요!",
+    tip: "'아니래요', '앞에 서 있어요' 같은 단서를 하나씩 적용하며 차례대로 맞혀 보세요.",
+    questions: [
+      {
+        id: "ml1", type: "choice",
+        q: "지민, 서우, 하늘 세 친구가 달리기 경주를 했어요.\n· 지민이는 1등이 아니에요.\n· 서우는 2등이에요.\n3등을 한 친구는 누구일까요?",
+        options: ["지민", "서우", "하늘"], answer: 0,
+        hint: "서우가 2등이니 남은 자리는 1등과 3등이에요. 지민이는 1등이 아니래요.",
+        explain: "서우가 2등이므로 1등과 3등은 지민이와 하늘이에요. 지민이가 1등이 아니므로 지민이가 3등, 하늘이가 1등이에요."
+      },
+      {
+        id: "ml2", type: "choice",
+        q: "네 친구가 한 줄로 서 있어요.\n· 민지는 아영이보다 앞에 서 있어요.\n· 준호는 민지보다 앞에 서 있어요.\n· 수빈이는 맨 뒤에 서 있어요.\n맨 앞에 서 있는 친구는 누구일까요?",
+        options: ["준호", "민지", "아영"], answer: 0,
+        hint: "준호 → 민지 → 아영 순서예요. 수빈이는 맨 뒤에 있으니 빼고 생각해 보세요.",
+        explain: "준호가 민지보다 앞, 민지가 아영보다 앞이에요. 수빈이는 맨 뒤이므로 앞에서부터 준호, 민지, 아영, 수빈 순서가 돼요. 맨 앞은 준호예요."
+      },
+      {
+        id: "ml3", type: "choice",
+        q: "교실에서 축구공을 찼어요. 세 친구 중 한 명만 거짓말을 했어요.\n· 영수: \"나는 안 찼어.\"\n· 민아: \"영수가 찼어.\"\n· 철호: \"민아가 찼어.\"\n공을 찬 친구는 누구일까요?",
+        options: ["영수", "민아", "철호"], answer: 1,
+        hint: "한 명씩 공을 쳤다고 해 보세요. 거짓말이 딱 한 번만 나오는 경우를 찾으면 돼요.",
+        explain: "영수가 쳤다면 거짓말이 두 번(영수·철호), 철호가 쳤다면 거짓말이 두 번(민아·철호) 나와요. 민아가 쳤다면 영수 참, 민아 거짓, 철호 참 — 거짓말이 딱 한 번이에요. 공을 찬 친구는 민아예요."
+      }
+    ]
+  },
+  {
+    id: "m_space",
+    short: "🧱 도형·공간",
+    tag: "쌓기나무·도형",
+    title: "머릿속으로 돌려 보고 세어 봐요!",
+    tip: "보이는 것뿐 아니라 아래에 숨은 것도 생각해 보세요. 그림을 손으로 가리키며 세어도 좋아요.",
+    questions: [
+      {
+        id: "ms1", type: "choice",
+        q: "쌓기나무를 그림처럼 쌓았어요. 쌓기나무는 모두 몇 개일까요?",
+        fig: isoStackSvg([{ x: 0, y: 0, h: 2 }, { x: 1, y: 0, h: 1 }, { x: 0, y: 1, h: 1 }]),
+        options: ["3개", "4개", "5개"], answer: 1,
+        hint: "뒤에 세로로 2개 쌓인 나무와 앞쪽 양옆에 1개씩 놓인 나무를 나누어 세어 보세요. 맨 아래에 숨은 나무도 있어요.",
+        explain: "뒤에 세로로 쌓인 나무 2개 + 오른쪽 앞 1개 + 왼쪽 앞 1개 = 모두 4개예요."
+      },
+      {
+        id: "ms2", type: "short",
+        q: "위에서 본 모양과 칸 안에 적힌 높이를 보고, 쌓기나무가 모두 몇 개인지 구하세요.",
+        fig: topViewHeightSvg([[2, 1], [1, 3]]),
+        answer: ["7"], placeholder: "숫자로 적어 보세요 (예: 7)",
+        hint: "칸마다 쌓인 높이를 모두 더해 보세요. 2 + 1 + 1 + 3",
+        explain: "칸마다 쌓인 수를 더하면 2 + 1 + 1 + 3 = 7개예요."
+      },
+      {
+        id: "ms3", type: "choice",
+        q: "다음 그림에서 크고 작은 네모(정사각형)는 모두 몇 개일까요?",
+        fig: squareGridSvg(),
+        options: ["4개", "5개", "6개"], answer: 1,
+        hint: "작은 네모 4개만 세면 안 돼요! 작은 네모 4개를 합친 큰 네모도 하나 있어요.",
+        explain: "작은 네모가 4개, 작은 네모 4개를 모두 합친 큰 네모가 1개 있어서 모두 5개예요."
+      },
+      {
+        id: "ms4", type: "choice",
+        q: "정사각형 종이를 빨간 점선을 따라 반으로 접었어요. 접고 나면 어떤 모양이 될까요?",
+        fig: foldSquareSvg(),
+        options: ["정사각형", "삼각형", "원"], answer: 1,
+        hint: "정사각형의 꼭짓점 두 개를 이은 선으로 접어요. 종이가 세모 모양 두 조각으로 나뉘어요.",
+        explain: "정사각형을 대각선으로 반 접으면 세 변이 있는 삼각형이 돼요."
+      }
+    ]
+  },
+  {
+    id: "m_case",
+    short: "🎲 경우의 수",
+    tag: "짝짓기·고르기",
+    title: "빠뜨리지 않고 세어 봐요!",
+    tip: "짝을 지어 보거나 하나씩 적어 가며 세면 빠뜨리지 않고 셀 수 있어요.",
+    questions: [
+      {
+        id: "mc1", type: "short",
+        q: "동화책 2권과 과학책 3권이 있어요. 동화책 1권과 과학책 1권을 고르는 방법은 모두 몇 가지일까요?",
+        answer: ["6"], placeholder: "숫자로 적어 보세요 (예: 6)",
+        hint: "동화책 한 권을 골랐을 때 과학책은 3가지를 고를 수 있어요. 동화책은 2권이니까 3가지가 두 번이에요.",
+        explain: "동화책 2권 × 과학책 3권 = 6가지예요. (동화책 A로 3가지, 동화책 B로 3가지)"
+      },
+      {
+        id: "mc2", type: "choice",
+        q: "아이스크림 맛이 딸기, 초코, 바나나 3가지 있어요. 이중에서 2가지 맛을 골라 먹는 방법은 모두 몇 가지일까요? (순서는 상관없어요)",
+        options: ["3가지", "6가지", "9가지"], answer: 0,
+        hint: "딸기를 고르면 초코, 바나나 두 가지. 초코를 고르면 남은 것은 바나나 하나예요. 짝지어 세어 보세요.",
+        explain: "딸기+초코, 딸기+바나나, 초코+바나나 — 모두 3가지예요."
+      },
+      {
+        id: "mc3", type: "choice",
+        q: "셔츠 2벌, 바지 2벌, 신발 2켤레가 있어요. 셔츠, 바지, 신발을 하나씩 골라 입는 방법은 모두 몇 가지일까요?",
+        options: ["6가지", "8가지", "10가지"], answer: 1,
+        hint: "셔츠와 바지를 짝지으면 2×2=4가지예요. 그 4가지마다 신발이 2켤레씩 있어요.",
+        explain: "셔츠 2 × 바지 2 = 4가지, 그 각각에 신발 2켤레를 고르므로 4 × 2 = 8가지예요."
+      }
+    ]
+  },
+  {
+    id: "m_reverse",
+    short: "⚖️ 거꾸로 생각",
+    tag: "저울·시계·문장제",
+    title: "거꾸로 되짚어 보면 쉬워져요!",
+    tip: "더하고 빼고, 시간을 더하고, 무게를 바꿔 보며 거꾸로 되짚어 보세요.",
+    questions: [
+      {
+        id: "mr1", type: "short",
+        q: "두 저울이 모두 수평이에요. 귤 1개는 포도 몇 개와 무게가 같을까요?",
+        fig: balanceScaleSvg(),
+        answer: ["3"], placeholder: "숫자로 적어 보세요 (예: 3)",
+        hint: "사과 1개는 귤 2개와 무게가 같아요. 귤 2개면 포도 6개와 같으니, 귤 1개는 그 반이에요.",
+        explain: "사과 1개 = 귤 2개 = 포도 6개예요. 귤 1개는 포도 6개의 반이니까 6 ÷ 2 = 3개예요."
+      },
+      {
+        id: "mr2", type: "choice",
+        q: "어떤 수에 5를 더했더니 12가 되었어요. 어떤 수는 얼마일까요?",
+        options: ["7", "17", "5"], answer: 0,
+        hint: "거꾸로 생각해요. 12에서 5를 빼면 처음 수가 나와요.",
+        explain: "□ + 5 = 12이므로 □ = 12 - 5 = 7이에요."
+      },
+      {
+        id: "mr3", type: "choice",
+        q: "지금 시계는 3시 30분을 가리켜요. 50분 뒤는 몇 시 몇 분일까요?",
+        fig: clockSvg(3, 30),
+        options: ["4시 20분", "4시 10분", "3시 80분"], answer: 0,
+        hint: "3시 30분에서 30분 뒤는 4시예요. 50분 중 남은 20분을 더해 보세요.",
+        explain: "3시 30분 + 30분 = 4시, 남은 20분을 더하면 4시 20분이에요."
+      },
+      {
+        id: "mr4", type: "short",
+        q: "형이 동생에게 사탕 3개를 주고 나니 형에게 5개가 남았어요. 형은 처음에 사탕을 몇 개 가지고 있었을까요?",
+        answer: ["8"], placeholder: "숫자로 적어 보세요 (예: 8)",
+        hint: "거꾸로 생각해요. 남은 5개에 동생에게 준 3개를 다시 더해 보세요.",
+        explain: "5개 남은 것에 준 3개를 더하면 처음 가지고 있던 사탕은 8개예요. 8 - 3 = 5 ✓"
+      }
+    ]
+  }
+];
+
+function getDoneMath() {
+  try { return JSON.parse(localStorage.getItem(KEY_MATH_DONE) || "[]"); }
+  catch { return []; }
+}
+
+function getDoneMathSetCount() {
+  const done = getDoneMath();
+  return MATH_SETS.filter(s => s.questions.every(q => done.includes(q.id))).length;
+}
+
+function normalizeMathAnswer(v) {
+  return String(v || "")
+    .trim()
+    .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/\s+/g, "")
+    .replace(/(개|가지|명)$/, "");
+}
+
+function getMathMemo(qid) {
+  try { return localStorage.getItem(KEY_MATH_MEMO_PREFIX + qid) || ""; }
+  catch { return ""; }
+}
+
+function renderMathStrip() {
+  const strip = document.getElementById("mathStrip");
+  const curId = localStorage.getItem(KEY_MATH_SET) || MATH_SETS[0].id;
+  const done = getDoneMath();
+  strip.innerHTML = "";
+  MATH_SETS.forEach(s => {
+    const doneCount = s.questions.filter(q => done.includes(q.id)).length;
+    const complete = doneCount === s.questions.length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "topic-pill" + (curId === s.id ? " active" : "") + (complete ? " done-pill" : "");
+    btn.innerHTML = `${s.short}${complete ? " ✅" : ""}<small>${s.tag} · ${doneCount}/${s.questions.length}</small>`;
+    btn.onclick = () => {
+      localStorage.setItem(KEY_MATH_SET, s.id);
+      renderMathStrip();
+      renderMathSet();
+    };
+    strip.appendChild(btn);
+  });
+}
+
+function markMathDone(qid) {
+  const done = getDoneMath();
+  if (!done.includes(qid)) {
+    done.push(qid);
+    localStorage.setItem(KEY_MATH_DONE, JSON.stringify(done));
+    return true;
+  }
+  return false;
+}
+
+function renderMathSet() {
+  const curId = localStorage.getItem(KEY_MATH_SET) || MATH_SETS[0].id;
+  const s = MATH_SETS.find(x => x.id === curId) || MATH_SETS[0];
+  const doneIds = getDoneMath();
+  const complete = s.questions.every(q => doneIds.includes(q.id));
+
+  document.getElementById("mathSetTag").textContent = s.tag;
+  document.getElementById("mathSetTitle").textContent = s.title;
+  document.getElementById("mathSetTip").textContent = s.tip;
+  document.getElementById("mathSetBanner").classList.toggle("show", complete);
+
+  const box = document.getElementById("mathQuestions");
+  box.innerHTML = "";
+  s.questions.forEach((q, qi) => {
+    const st = mathState[q.id] || {};
+    const isDone = doneIds.includes(q.id);
+    const isWrong = !isDone && st.status === "wrong";
+    const hintOpen = !!mathHintOpen[q.id];
+
+    let answerBody = "";
+    if (q.type === "choice") {
+      const opts = q.options.map((opt, oi) => {
+        let cls = "choice-btn";
+        if (isDone) { if (oi === q.answer) cls += " correct"; }
+        else if (st.picked === oi && isWrong) cls += " wrong";
+        else if (st.picked === oi) cls += " selected";
+        return `<button type="button" class="${cls}" data-oi="${oi}" ${isDone ? "disabled" : ""}>${oi + 1}. ${escapeHtml(opt)}</button>`;
+      }).join("");
+      answerBody = `<div class="choice-list">${opts}</div>`;
+    } else {
+      const val = isDone ? q.answer[0] : (st.picked != null ? st.picked : "");
+      const cls = isDone ? "correct" : (isWrong ? "wrong" : "");
+      answerBody = `<div class="math-short-row">
+        <input type="text" inputmode="numeric" autocomplete="off" class="math-short-input ${cls}" data-short-input="${qi}" placeholder="${escapeHtml(q.placeholder || "답을 적어 보세요")}" value="${escapeHtml(val)}" ${isDone ? "disabled" : ""}>
+        <button type="button" class="btn btn-primary math-short-check" data-short-check="${qi}" style="flex:0 0 auto;padding:10px 14px;" ${isDone ? "disabled" : ""}>확인</button>
+      </div>`;
+    }
+
+    let feedback = "";
+    if (isDone) {
+      feedback = `<div class="math-feedback show correct">🎉 정답이에요! 완료 도장을 받았어요.</div>`;
+    } else if (isWrong) {
+      feedback = `<div class="math-feedback show wrong">아쉬워요! ${q.type === "short" ? "한 번 더 생각해 보고" : "다른 보기를 골라"} 봐요. 힌트를 함께 봐도 좋아요.</div>`;
+    }
+
+    const answerText = q.type === "choice"
+      ? `${["①", "②", "③", "④"][q.answer] || (q.answer + 1) + "."} ${q.options[q.answer]}`
+      : `${q.answer[0]}`;
+    const explain = isDone
+      ? `<div class="math-explain-box show"><strong>✅ 정답: ${escapeHtml(answerText)}</strong><br>${escapeHtml(q.explain)}</div>`
+      : "";
+
+    const tools = `<button type="button" class="math-tool-btn ${hintOpen ? "hint-on" : ""}" data-hint="${qi}">${hintOpen ? "💡 힌트 숨기기" : "💡 힌트 보기"}</button>`
+      + ((isDone || isWrong) ? `<button type="button" class="math-tool-btn" data-retry="${qi}">🔄 다시 풀기</button>` : "");
+
+    const card = document.createElement("div");
+    card.className = "quiz-card math-card";
+    card.innerHTML = `
+      <div class="math-card-head">
+        <p class="quiz-q">Q${qi + 1}. ${escapeHtml(q.q)}</p>
+        ${isDone ? '<span class="math-done-badge">✅ 완료 도장</span>' : ""}
+      </div>
+      ${q.fig ? `<div class="math-fig">${q.fig}</div>` : ""}
+      ${answerBody}
+      ${feedback}
+      <div class="math-hint-box ${hintOpen ? "show" : ""}">💡 <strong>힌트:</strong> ${escapeHtml(q.hint)}</div>
+      ${explain}
+      <div class="math-tools">${tools}</div>
+      <div class="math-memo-wrap">
+        <label for="mathMemo_${q.id}">✏️ 내가 생각한 풀이 메모</label>
+        <textarea id="mathMemo_${q.id}" class="math-memo" data-memo="${q.id}" placeholder="어떻게 풀었는지 적어 봐요. (예: 3씩 커지는 것 같아서 11+3=14)">${escapeHtml(getMathMemo(q.id))}</textarea>
+      </div>
+    `;
+
+    function afterGrade(wasDone) {
+      const nowDone = markMathDone(q.id);
+      const nowComplete = s.questions.every(qq => getDoneMath().includes(qq.id));
+      updateStampBadge();
+      renderMathStrip();
+      renderMathSet();
+      if (nowDone && nowComplete && !wasDone) showToast("🏅 세트 완성! 참 잘했어요 도장을 받았어요!");
+      else if (nowDone) showToast("🎉 정답! 완료 도장을 받았어요!");
+    }
+
+    card.querySelectorAll(".choice-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (isDone) return;
+        const oi = Number(btn.dataset.oi);
+        if (oi === q.answer) {
+          const wasDone = complete;
+          mathState[q.id] = { picked: oi, status: "correct" };
+          afterGrade(wasDone);
+        } else {
+          mathState[q.id] = { picked: oi, status: "wrong" };
+          mathHintOpen[q.id] = true;
+          showToast("아쉬워요! 힌트를 보며 다시 생각해 봐요.");
+          renderMathSet();
+        }
+      };
+    });
+
+    const shortInput = card.querySelector("[data-short-input]");
+    const checkShort = () => {
+      if (isDone) return;
+      const raw = shortInput ? shortInput.value : "";
+      const val = normalizeMathAnswer(raw);
+      if (!val) { showToast("답을 먼저 적어 주세요!"); return; }
+      const ok = q.answer.some(a => normalizeMathAnswer(a) === val);
+      if (ok) {
+        const wasDone = complete;
+        mathState[q.id] = { picked: raw, status: "correct" };
+        afterGrade(wasDone);
+      } else {
+        mathState[q.id] = { picked: raw, status: "wrong" };
+        mathHintOpen[q.id] = true;
+        showToast("아쉬워요! 힌트를 보며 다시 생각해 봐요.");
+        renderMathSet();
+      }
+    };
+    if (shortInput) {
+      shortInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); checkShort(); } });
+      shortInput.addEventListener("input", () => { mathState[q.id] = { picked: shortInput.value, status: mathState[q.id] ? mathState[q.id].status : "" }; });
+    }
+    const checkBtn = card.querySelector("[data-short-check]");
+    if (checkBtn) checkBtn.onclick = checkShort;
+
+    const hintBtn = card.querySelector("[data-hint]");
+    if (hintBtn) hintBtn.onclick = () => { mathHintOpen[q.id] = !mathHintOpen[q.id]; renderMathSet(); };
+
+    const retryBtn = card.querySelector("[data-retry]");
+    if (retryBtn) retryBtn.onclick = () => {
+      delete mathState[q.id];
+      if (isDone) {
+        const done = getDoneMath().filter(id => id !== q.id);
+        localStorage.setItem(KEY_MATH_DONE, JSON.stringify(done));
+      }
+      updateStampBadge();
+      renderMathStrip();
+      renderMathSet();
+      showToast("다시 풀어 볼까요?");
+    };
+
+    const memo = card.querySelector("[data-memo]");
+    if (memo) memo.addEventListener("input", () => {
+      try { localStorage.setItem(KEY_MATH_MEMO_PREFIX + q.id, memo.value); } catch {}
+    });
+
+    box.appendChild(card);
+  });
+}
+
+function mathSetComplete(s) {
+  const done = getDoneMath();
+  return s.questions.every(q => done.includes(q.id));
+}
 let printMode = "both";
 let printGrid = "wongoji";
 
@@ -1781,7 +2440,69 @@ function renderAnswersSheetHtml(readingsList) {
     <div class="a4-sheet">
       <div class="a4-head">
         <div class="a4-badge">✅ 부모님용 정답 및 해설지</div>
-        <div class="a4-meta">9살 국어 독해·글쓰기 노트</div>
+        <div class="a4-meta">9살 국어·사고력 수학 노트</div>
+      </div>
+      ${rows}
+    </div>`;
+}
+
+function renderMathQuestionPrintHtml(q, num, compact) {
+  const ansHtml = q.type === "choice"
+    ? `<div class="a4-opts">${q.options.map((o, i) => `<span style="display:inline-block;margin-right:16px;">${["①","②","③","④"][i] || (i+1) + "."} ${stripHtml(o)}</span>`).join("")}</div>`
+    : `<div class="a4-ansline">답: ______________________________</div>`;
+  return `<div class="a4-q a4-math-q">
+    <div class="a4-q-title">Q${num}. ${escapeHtml(q.q).replace(/\n/g, "<br>")}</div>
+    ${q.fig ? `<div class="a4-fig">${q.fig}</div>` : ""}
+    ${ansHtml}
+    <div class="a4-solve-box ${compact ? "compact" : ""}"><div class="a4-solve-lbl">✏️ 풀이 칸 (식을 쓰거나 그림을 그려 보세요)</div></div>
+  </div>`;
+}
+
+function renderMathSheetHtml(set, partIdx, partTotal, items, compact) {
+  const partSuffix = partTotal > 1 ? ` (${partIdx}/${partTotal})` : "";
+  const qsHtml = items.map(it => renderMathQuestionPrintHtml(it.q, it.num, compact)).join("");
+  return `
+    <div class="a4-sheet">
+      <div class="a4-head">
+        <div class="a4-badge">🧮 9살 사고력 수학 학습지${partSuffix} · ${escapeHtml(set.short)}</div>
+        <div class="a4-meta">날짜: 2026년 ___월 ___일 &nbsp; 이름: ____________</div>
+      </div>
+      <div class="a4-sec-title">${escapeHtml(set.short)} — ${escapeHtml(set.title)}</div>
+      <p class="a4-tip">💡 ${escapeHtml(set.tip)} 문제를 읽고, 아래 풀이 칸에 생각한 과정을 그림이나 식으로 자유롭게 써 보세요.</p>
+      ${qsHtml}
+      <div class="a4-foot">
+        <div>스스로 점검: □ 문제를 끝까지 읽었어요 &nbsp; □ 풀이 과정을 그렸어요 &nbsp; □ 답을 다시 확인했어요</div>
+        <div class="a4-stamp-box">참 잘했어요 도장 ( &nbsp;&nbsp;&nbsp; )</div>
+      </div>
+    </div>`;
+}
+
+function buildMathSetSheetsHtml(set) {
+  const qs = set.questions;
+  if (qs.length <= 3) {
+    return renderMathSheetHtml(set, 1, 1, qs.map((q, i) => ({ q, num: i + 1 })), true);
+  }
+  const mid = Math.ceil(qs.length / 2);
+  const first = qs.slice(0, mid).map((q, i) => ({ q, num: i + 1 }));
+  const second = qs.slice(mid).map((q, i) => ({ q, num: mid + i + 1 }));
+  return renderMathSheetHtml(set, 1, 2, first, false) + renderMathSheetHtml(set, 2, 2, second, false);
+}
+
+function renderMathAnswersSheetHtml(mathSets) {
+  const rows = mathSets.map((s, si) => {
+    const ans = s.questions.map((q, qi) => {
+      const a = q.type === "choice"
+        ? `${(["①","②","③","④"][q.answer] || (q.answer + 1) + ".")} ${stripHtml(q.options[q.answer])}`
+        : q.answer[0];
+      return `<div style="margin-bottom:4px;"><strong>Q${qi + 1}.</strong> 정답: ${escapeHtml(a)} — ${escapeHtml(stripHtml(q.explain))}</div>`;
+    }).join("");
+    return `<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #ccc;"><div style="font-weight:700;margin-bottom:3px;">${si + 1}. ${escapeHtml(s.short)} — ${escapeHtml(s.tag)}</div>${ans}</div>`;
+  }).join("");
+  return `
+    <div class="a4-sheet">
+      <div class="a4-head">
+        <div class="a4-badge">✅ 부모님용 정답 및 해설지 — 사고력 수학</div>
+        <div class="a4-meta">9살 국어·사고력 수학 노트</div>
       </div>
       ${rows}
     </div>`;
@@ -1789,41 +2510,78 @@ function renderAnswersSheetHtml(readingsList) {
 
 function populatePrintSelect() {
   const sel = document.getElementById("printItemSelect");
+  const prev = sel.value;
   sel.innerHTML = "";
-  const g1 = document.createElement("optgroup");
-  g1.label = "📖 독해 지문 + 이어지는 논술 주제 (5편)";
-  READINGS.forEach(r => {
-    const opt = document.createElement("option");
-    opt.value = "r:" + r.id;
-    opt.textContent = `${r.short} — ${r.title}`;
-    g1.appendChild(opt);
-  });
-  sel.appendChild(g1);
 
-  const g2 = document.createElement("optgroup");
-  g2.label = "✏️ 논술 글쓰기 전용 주제 (7편)";
-  TOPICS.forEach(t => {
-    const opt = document.createElement("option");
-    opt.value = "t:" + t.id;
-    opt.textContent = `${t.short} — ${t.question}`;
-    g2.appendChild(opt);
-  });
-  sel.appendChild(g2);
+  if (printMode === "math") {
+    const gm = document.createElement("optgroup");
+    gm.label = "🧮 사고력 수학 세트 (5세트)";
+    MATH_SETS.forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = "m:" + s.id;
+      opt.textContent = `${s.short} — ${s.tag}`;
+      gm.appendChild(opt);
+    });
+    sel.appendChild(gm);
+  } else if (printMode === "combo") {
+    const gc = document.createElement("optgroup");
+    gc.label = "📖 독해 지문 (같은 번호의 사고력 수학 세트가 함께 들어가요)";
+    READINGS.forEach((r, i) => {
+      const opt = document.createElement("option");
+      opt.value = "r:" + r.id;
+      opt.textContent = `${r.short} + ${MATH_SETS[i % MATH_SETS.length].short}`;
+      gc.appendChild(opt);
+    });
+    sel.appendChild(gc);
+  } else {
+    const g1 = document.createElement("optgroup");
+    g1.label = "📖 독해 지문 + 이어지는 논술 주제 (5편)";
+    READINGS.forEach(r => {
+      const opt = document.createElement("option");
+      opt.value = "r:" + r.id;
+      opt.textContent = `${r.short} — ${r.title}`;
+      g1.appendChild(opt);
+    });
+    sel.appendChild(g1);
 
-  const customVal = document.getElementById("customTopicInput").value.trim();
-  if (customVal) {
-    const opt = document.createElement("option");
-    opt.value = "c:" + customVal;
-    opt.textContent = `✍️ 직접 정한 주제: ${customVal}`;
-    sel.appendChild(opt);
+    const g2 = document.createElement("optgroup");
+    g2.label = "✏️ 논술 글쓰기 전용 주제 (7편)";
+    TOPICS.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = "t:" + t.id;
+      opt.textContent = `${t.short} — ${t.question}`;
+      g2.appendChild(opt);
+    });
+    sel.appendChild(g2);
+
+    const customVal = document.getElementById("customTopicInput").value.trim();
+    if (customVal) {
+      const opt = document.createElement("option");
+      opt.value = "c:" + customVal;
+      opt.textContent = `✍️ 직접 정한 주제: ${customVal}`;
+      sel.appendChild(opt);
+    }
   }
+
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+
+function setPrintMode(mode) {
+  printMode = mode;
+  document.querySelectorAll("#printModeSeg .print-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+  const hideItem = mode === "all5" || mode === "allmath";
+  document.getElementById("printItemField").style.display = hideItem ? "none" : "block";
+  document.getElementById("printGridField").style.display = (mode === "math" || mode === "allmath") ? "none" : "block";
+  populatePrintSelect();
 }
 
 function buildPrintSheetsHtml() {
-  const val = document.getElementById("printItemSelect").value || ("r:" + READINGS[0].id);
+  const sel = document.getElementById("printItemSelect");
+  const val = sel.value || "";
   const includeAns = document.getElementById("printAnswerChk").checked;
   let html = "";
   let ansReadings = [];
+  let ansMath = [];
 
   if (printMode === "all5") {
     READINGS.forEach((r, idx) => {
@@ -1831,6 +2589,22 @@ function buildPrintSheetsHtml() {
       html += renderWritingSheetHtml(r.writeTopic, "앞에서 읽은 글과 이어서 내 생각과 까닭을 적어 봐요!", `${idx+1}/5`);
     });
     ansReadings = READINGS;
+  } else if (printMode === "allmath") {
+    MATH_SETS.forEach(s => { html += buildMathSetSheetsHtml(s); });
+    ansMath = MATH_SETS;
+  } else if (printMode === "math") {
+    const s = MATH_SETS.find(x => val === "m:" + x.id) || MATH_SETS[0];
+    html += buildMathSetSheetsHtml(s);
+    ansMath.push(s);
+  } else if (printMode === "combo") {
+    const r = READINGS.find(x => val === "r:" + x.id) || READINGS[0];
+    const ri = Math.max(0, READINGS.indexOf(r));
+    const s = MATH_SETS[ri % MATH_SETS.length];
+    html += renderReadingSheetHtml(r);
+    html += renderWritingSheetHtml(r.writeTopic, "앞에서 읽은 글과 이어서 내 생각과 까닭을 적어 봐요!");
+    html += buildMathSetSheetsHtml(s);
+    ansReadings.push(r);
+    ansMath.push(s);
   } else if (val.startsWith("r:")) {
     const r = READINGS.find(x => x.id === val.slice(2)) || READINGS[0];
     if (printMode === "both" || printMode === "read") {
@@ -1851,10 +2625,15 @@ function buildPrintSheetsHtml() {
     }
   } else if (val.startsWith("c:")) {
     html += renderWritingSheetHtml(val.slice(2), "처음(내 생각) → 가운데(까닭·경험) → 끝(다짐) 순서로 적어 봐요!");
+  } else if (val.startsWith("m:")) {
+    const s = MATH_SETS.find(x => x.id === val.slice(2)) || MATH_SETS[0];
+    html += buildMathSetSheetsHtml(s);
+    ansMath.push(s);
   }
 
-  if (includeAns && ansReadings.length) {
-    html += renderAnswersSheetHtml(ansReadings);
+  if (includeAns) {
+    if (ansReadings.length) html += renderAnswersSheetHtml(ansReadings);
+    if (ansMath.length) html += renderMathAnswersSheetHtml(ansMath);
   }
   return html;
 }
@@ -1867,9 +2646,7 @@ function updatePrintPreview() {
 
 document.querySelectorAll("#printModeSeg .print-seg-btn").forEach(btn => {
   btn.onclick = () => {
-    printMode = btn.dataset.mode;
-    document.querySelectorAll("#printModeSeg .print-seg-btn").forEach(b => b.classList.toggle("active", b === btn));
-    document.getElementById("printItemField").style.display = printMode === "all5" ? "none" : "block";
+    setPrintMode(btn.dataset.mode);
     updatePrintPreview();
   };
 });
@@ -1886,35 +2663,39 @@ document.getElementById("printItemSelect").onchange = updatePrintPreview;
 document.getElementById("printAnswerChk").onchange = updatePrintPreview;
 
 document.getElementById("goPrintFromReadingBtn").onclick = () => {
+  if (!["both", "read", "combo"].includes(printMode)) setPrintMode("both");
   populatePrintSelect();
   const curRead = localStorage.getItem(KEY_READ_ID) || READINGS[0].id;
   document.getElementById("printItemSelect").value = "r:" + curRead;
-  if (printMode === "write") {
-    printMode = "both";
-    document.querySelectorAll("#printModeSeg .print-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === "both"));
-    document.getElementById("printItemField").style.display = "block";
-  }
   updatePrintPreview();
   document.querySelector('.tab-btn[data-tab="print"]').click();
 };
 
 document.getElementById("goPrintFromWriteBtn").onclick = () => {
-  populatePrintSelect();
   const curTopic = localStorage.getItem(KEY_TOPIC) || TOPICS[0].id;
+  const custom = (localStorage.getItem(KEY_CUSTOM) || "").trim();
+  setPrintMode("write");
   const sel = document.getElementById("printItemSelect");
-  if (curTopic === "custom") {
-    const q = document.getElementById("missionQuestion").textContent;
-    const opt = document.createElement("option");
-    opt.value = "c:" + q;
-    opt.textContent = "✍️ " + q;
-    sel.appendChild(opt);
-    sel.value = "c:" + q;
+  if (custom) {
+    const cVal = "c:" + custom;
+    if (![...sel.options].some(o => o.value === cVal)) {
+      const opt = document.createElement("option");
+      opt.value = cVal;
+      opt.textContent = "✍️ 직접 정한 주제: " + custom;
+      sel.appendChild(opt);
+    }
+    sel.value = cVal;
   } else {
     sel.value = "t:" + curTopic;
   }
-  printMode = "write";
-  document.querySelectorAll("#printModeSeg .print-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === "write"));
-  document.getElementById("printItemField").style.display = "block";
+  updatePrintPreview();
+  document.querySelector('.tab-btn[data-tab="print"]').click();
+};
+
+document.getElementById("goPrintFromMathBtn").onclick = () => {
+  const curSet = localStorage.getItem(KEY_MATH_SET) || MATH_SETS[0].id;
+  setPrintMode("math");
+  document.getElementById("printItemSelect").value = "m:" + curSet;
   updatePrintPreview();
   document.querySelector('.tab-btn[data-tab="print"]').click();
 };
@@ -1926,7 +2707,7 @@ document.getElementById("doPrintBtn").onclick = () => {
 
 document.getElementById("downloadPrintHtmlBtn").onclick = () => {
   const sheetsHtml = buildPrintSheetsHtml();
-  const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9살 국어 A4 학습지</title><style>
+  const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9살 국어·사고력 수학 A4 학습지</title><style>
   @page{size:A4 portrait;margin:12mm;}
   *{box-sizing:border-box;}
   body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f4f4f4;color:#111;margin:0;padding:14px;}
@@ -1950,13 +2731,21 @@ document.getElementById("downloadPrintHtmlBtn").onclick = () => {
   .a4-w-cell{aspect-ratio:1/1;border-right:1px solid #666;border-bottom:1px solid #666;}
   .a4-foot{margin-top:12px;padding-top:8px;border-top:1px solid #bbb;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#333;gap:8px;flex-wrap:wrap;}
   .a4-stamp-box{border:1px solid #666;border-radius:6px;padding:4px 10px;font-weight:600;}
-  @media print{body{background:#fff;padding:0;}.top-bar{display:none!important;}.a4-sheet{border:none;border-radius:0;max-width:none;width:100%;margin:0;padding:0;page-break-after:always;break-after:page;}.a4-sheet:last-child{page-break-after:auto;break-after:auto;}}
-  </style></head><body><div class="top-bar"><span>📄 A4 용지 크기에 맞춰져 있어요</span><button onclick="window.print()">🖨️ 인쇄 / PDF 저장</button></div>${sheetsHtml}</body></html>`;
+  .a4-math-q{margin-bottom:12px;}
+  .a4-fig{text-align:center;margin:6px 0 8px;}
+  .a4-fig svg{max-width:100%;height:auto;}
+  .a4-fig figcaption{font-size:11px;color:#444;margin-top:3px;}
+  .a4-ansline{font-size:13px;margin:6px 0 4px;}
+  .a4-solve-box{border:1.2px solid #777;border-radius:6px;padding:6px 10px;margin-top:6px;height:56mm;background:#fff;}
+  .a4-solve-box.compact{height:36mm;}
+  .a4-solve-lbl{font-size:11px;color:#666;}
+  .a4-tip{font-size:12px;color:#444;margin:0 0 8px;}
+  @media print{body{background:#fff;padding:0;}.top-bar{display:none!important;}.a4-sheet{border:none;border-radius:0;max-width:none;width:100%;margin:0;padding:0;page-break-after:always;break-after:page;}.a4-sheet:last-child{page-break-after:auto;break-after:auto;}}</style></head><body><div class="top-bar"><span>📄 A4 용지 크기에 맞춰져 있어요</span><button onclick="window.print()">🖨️ 인쇄 / PDF 저장</button></div>${sheetsHtml}</body></html>`;
   const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "9살-국어-A4학습지.html";
+  a.download = "9살-국어수학-A4학습지.html";
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1966,6 +2755,7 @@ document.getElementById("downloadPrintHtmlBtn").onclick = () => {
 
 populatePrintSelect();
 updatePrintPreview();
+loadAll();
 </script>
 
 <script>
